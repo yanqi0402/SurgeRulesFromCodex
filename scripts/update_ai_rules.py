@@ -513,6 +513,19 @@ APPLE_SERVICES = Provider(
     ),
 )
 
+APPLE_TV = curated_provider(
+    name="Apple TV",
+    source_url="https://tv.apple.com/us/show/severance/umc.cmc.1srk2goyh2q2zdxcx605w8vtx",
+    domains=("play-edge.itunes.apple.com",),
+    suffixes=("tv.apple.com",),
+    method="Curated from Apple TV's public trailer playlists.",
+    process=(
+        "The HLS master playlists use play-edge.itunes.apple.com and the video segments use "
+        "subdomains of tv.apple.com."
+    ),
+)
+
+
 NETFLIX = Provider(
     name="Netflix",
     source_url="https://www.netflix.com",
@@ -672,6 +685,10 @@ RULE_LISTS = (
     RuleList(
         output_path=Path("apple.list"),
         providers=(APPLE_SERVICES,),
+    ),
+    RuleList(
+        output_path=Path("appletv.list"),
+        providers=(APPLE_TV,),
     ),
     RuleList(
         output_path=Path("netflix.list"),

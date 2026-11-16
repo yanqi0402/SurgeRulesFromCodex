@@ -6,6 +6,7 @@ Auto-maintained Surge rule lists.
 
 - `AI.list`: AI-related domains, currently including Claude, Claude Code, OpenAI, Sora, Apple Intelligence, Copilot, Google AI services, Grok, Groq, Cursor, Perplexity, Windsurf, Zed, and more
 - `apple.list`: Apple service domains
+- `appletv.list` matches Apple TV video delivery and HLS playback playlists.
 - `jd.list`: JD.com mainland China domains
 - `netflix.list`: Netflix domains
 - `hbo_max.list`: Max / HBO Max domains
