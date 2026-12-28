@@ -592,6 +592,137 @@ TIKTOK_INTL = Provider(
     ),
 )
 
+# Keep Japan.list opt-in by service. Shared infrastructure needs a specific hostname.
+JAPAN_MEDIA = (
+    curated_provider(
+        name="ABEMA",
+        source_url="https://abema.tv/",
+        suffixes=("abema.tv", "abema.io", "abema-tv.com", "abematv.co.jp"),
+        domains=(
+            "abema.go.link",
+            "api-abematv.bucketeer.jp",
+            "hayabusa.io",
+            "times-abema.ismcdn.jp",
+            "abematv.akamaized.net",
+            "ds-linear-abematv.akamaized.net",
+            "ds-vod-abematv.akamaized.net",
+            "linear-abematv.akamaized.net",
+            "vod-abematv.akamaized.net",
+            "vod-playout-abematv.akamaized.net",
+        ),
+        process="Match the site, app APIs, images, news, live channels and on-demand delivery.",
+    ),
+    curated_provider(
+        name="TVer",
+        source_url="https://tver.jp/",
+        suffixes=("tver.jp", "tver.co.jp"),
+        process="Include TVer accounts, platform APIs, player configuration and assets.",
+    ),
+    curated_provider(
+        name="Niconico",
+        source_url="https://www.nicovideo.jp/",
+        suffixes=(
+            "nicovideo.jp", "nimg.jp", "dmc.nico", "nico.ms", "nicochannel.jp",
+            "nicodic.jp", "nicomanga.jp", "nicoseiga.jp",
+        ),
+        process="Include video, live streams, comments, channels, manga and short links.",
+    ),
+    curated_provider(
+        name="radiko",
+        source_url="https://radiko.jp/",
+        suffixes=("radiko.jp", "radiko-cf.com"),
+        domains=("f-radiko.smartstream.ne.jp",),
+        process="Use the station stream host listed in radiko's public station XML.",
+    ),
+    curated_provider(
+        name="U-NEXT",
+        source_url="https://video.unext.jp/",
+        suffixes=("unext.jp", "nxtv.jp", "unext-info.jp"),
+        process="Cover account, video, delivery and player configuration domains.",
+    ),
+    curated_provider(
+        name="Hulu Japan",
+        source_url="https://www.hulu.jp/",
+        suffixes=("hulu.jp", "happyon.jp", "prod.hjholdings.tv"),
+        process="Keep the Japanese service separate from Hulu US.",
+    ),
+    curated_provider(
+        name="FOD",
+        source_url="https://fod.fujitv.co.jp/",
+        suffixes=("fod.fujitv.co.jp", "fod-sp.fujitv.co.jp", "fod.cdnext.stream.ne.jp"),
+        process="Limit Fuji TV and delivery domains to FOD.",
+    ),
+    curated_provider(
+        name="WOWOW On Demand",
+        source_url="https://wod.wowow.co.jp/",
+        suffixes=("wowow.co.jp",),
+        domains=("vod-wod-prod.streaks.jp",),
+        process="Include registration, playback, manifests and WOWOW's VOD host.",
+    ),
+    curated_provider(
+        name="TELASA",
+        source_url="https://www.telasa.jp/",
+        suffixes=("telasa.jp", "videopass.jp"),
+        domains=("api-videopass.kddi-video.com", "api-videopass-sockets.kddi-video.com", "image-cf.kddi-video.com"),
+        process="Include the TELASA site, Video Pass API, socket and image hosts.",
+    ),
+    curated_provider(
+        name="Lemino",
+        source_url="https://lemino.docomo.ne.jp/",
+        suffixes=("lemino.docomo.ne.jp",),
+        process="Keep just the Lemino branch of Docomo.",
+    ),
+    curated_provider(
+        name="d Anime Store",
+        source_url="https://animestore.docomo.ne.jp/",
+        suffixes=("animestore.docomo.ne.jp", "anime.dmkt-sp.jp"),
+        process="Include anime storefront and content hosts.",
+    ),
+    curated_provider(
+        name="Bandai Channel",
+        source_url="https://www.b-ch.com/",
+        suffixes=("b-ch.com",),
+        process="Match the anime channel and its assets.",
+    ),
+    curated_provider(
+        name="Rakuten TV Japan",
+        source_url="https://tv.rakuten.co.jp/",
+        suffixes=("tv.rakuten.co.jp",),
+        process="Limit routing to Rakuten TV, including live events and sports.",
+    ),
+    curated_provider(
+        name="NHK On Demand",
+        source_url="https://www.nhk-ondemand.jp/",
+        suffixes=("nhk-ondemand.jp",),
+        process="Limit routing to the on-demand service.",
+    ),
+    curated_provider(
+        name="J SPORTS On Demand",
+        source_url="https://www.jsports.co.jp/subscribe/ondemand/",
+        suffixes=("jsports.co.jp",),
+        process="Include J SPORTS accounts, subscriptions and the on-demand player.",
+    ),
+    curated_provider(
+        name="mora",
+        source_url="https://mora.jp/",
+        suffixes=("mora.jp",),
+        process="Match the music store and its assets.",
+    ),
+    curated_provider(
+        name="RecoChoku",
+        source_url="https://recochoku.jp/",
+        suffixes=("recochoku.jp",),
+        process="Match RecoChoku's music store and resources.",
+    ),
+    curated_provider(
+        name="Shared Japanese video playback",
+        source_url="https://wod.wowow.co.jp/",
+        domains=("players.streaks.jp", "playback.api.streaks.jp", "manifest.streaks.jp", "variants.streaks.jp"),
+        process="Use exact STREAKS player and playback hosts observed on Japanese video services.",
+        note="Other apps using these same hostnames will share the Japan policy.",
+    ),
+)
+
 JD_CN = curated_provider(
     name="JD.com (Mainland China)",
     source_url="https://about.jd.com/en/",
@@ -689,6 +820,10 @@ RULE_LISTS = (
     RuleList(
         output_path=Path("appletv.list"),
         providers=(APPLE_TV,),
+    ),
+    RuleList(
+        output_path=Path("Japan.list"),
+        providers=JAPAN_MEDIA,
     ),
     RuleList(
         output_path=Path("netflix.list"),

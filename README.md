@@ -7,6 +7,7 @@ Auto-maintained Surge rule lists.
 - `AI.list`: AI-related domains, currently including Claude, Claude Code, OpenAI, Sora, Apple Intelligence, Copilot, Google AI services, Grok, Groq, Cursor, Perplexity, Windsurf, Zed, and more
 - `apple.list`: Apple service domains
 - `appletv.list` matches Apple TV video delivery and HLS playback playlists.
+- `Japan.list` groups selected Japanese video, anime, sports, radio and music services.
 - `jd.list`: JD.com mainland China domains
 - `netflix.list`: Netflix domains
 - `hbo_max.list`: Max / HBO Max domains
@@ -44,6 +45,18 @@ Additional list files currently track:
 The updater is intentionally structured so we can add more services later without replacing the existing file layout.
 
 For most AI services, the repo intentionally keeps conservative first-party baselines because vendors rarely publish a clean public allowlist. OpenAI's Help Center uses Cloudflare bot challenges that block simple unattended fetches, while many other AI vendors publish product domains but not formal network requirement tables. Microsoft is generated from the official Microsoft 365 endpoint web service when available, with a curated fallback baseline.
+
+## Japan List
+
+Use a single policy for ABEMA, TVer, Niconico, radiko, U-NEXT, Hulu Japan, FOD, WOWOW On Demand, TELASA, Lemino, d Anime Store, Bandai Channel, Rakuten TV Japan, NHK On Demand, J SPORTS On Demand, mora and RecoChoku.
+
+Place the rule after dedicated service rules and before general proxy rules. Replace `Japan List` with the name of your Japanese policy group if needed.
+
+```ini
+RULE-SET,https://raw.githubusercontent.com/yanqi0402/SurgeRulesFromCodex/main/Japan.list,Japan List,no-resolve,extended-matching
+```
+
+Add providers to `JAPAN_MEDIA` in `scripts/update_ai_rules.py` and regenerate the file. Use service-specific suffixes and exact hosts on shared networks. The STREAKS playback hosts can also serve other applications. This list leaves the rest of `.jp`, global CDNs, payment processors and DMM to the existing rules.
 
 ## Automation
 
