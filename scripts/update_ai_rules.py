@@ -604,6 +604,7 @@ JAPAN_MEDIA = (
             "hayabusa.io",
             "times-abema.ismcdn.jp",
             "abematv.akamaized.net",
+            "ds-glb-linear-abematv.akamaized.net",
             "ds-linear-abematv.akamaized.net",
             "ds-vod-abematv.akamaized.net",
             "linear-abematv.akamaized.net",
