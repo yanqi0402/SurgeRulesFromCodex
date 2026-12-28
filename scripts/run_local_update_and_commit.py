@@ -16,6 +16,7 @@ PUBLISHABLE_FILES = (
     "AI.list",
     "apple.list",
     "appletv.list",
+    "abema.list",
     "Japan.list",
     "jd.list",
     "netflix.list",

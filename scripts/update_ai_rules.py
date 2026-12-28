@@ -592,27 +592,29 @@ TIKTOK_INTL = Provider(
     ),
 )
 
+ABEMA = curated_provider(
+    name="ABEMA",
+    source_url="https://abema.tv/",
+    suffixes=("abema.tv", "abema.io", "abema-tv.com", "abematv.co.jp"),
+    domains=(
+        "abema.go.link",
+        "api-abematv.bucketeer.jp",
+        "hayabusa.io",
+        "times-abema.ismcdn.jp",
+        "abematv.akamaized.net",
+        "ds-glb-linear-abematv.akamaized.net",
+        "ds-linear-abematv.akamaized.net",
+        "ds-vod-abematv.akamaized.net",
+        "linear-abematv.akamaized.net",
+        "vod-abematv.akamaized.net",
+        "vod-playout-abematv.akamaized.net",
+    ),
+    process="Match the site, app APIs, images, news, live channels and on-demand delivery.",
+)
+
 # Keep Japan.list opt-in by service. Shared infrastructure needs a specific hostname.
 JAPAN_MEDIA = (
-    curated_provider(
-        name="ABEMA",
-        source_url="https://abema.tv/",
-        suffixes=("abema.tv", "abema.io", "abema-tv.com", "abematv.co.jp"),
-        domains=(
-            "abema.go.link",
-            "api-abematv.bucketeer.jp",
-            "hayabusa.io",
-            "times-abema.ismcdn.jp",
-            "abematv.akamaized.net",
-            "ds-glb-linear-abematv.akamaized.net",
-            "ds-linear-abematv.akamaized.net",
-            "ds-vod-abematv.akamaized.net",
-            "linear-abematv.akamaized.net",
-            "vod-abematv.akamaized.net",
-            "vod-playout-abematv.akamaized.net",
-        ),
-        process="Match the site, app APIs, images, news, live channels and on-demand delivery.",
-    ),
+    ABEMA,
     curated_provider(
         name="TVer",
         source_url="https://tver.jp/",
@@ -821,6 +823,10 @@ RULE_LISTS = (
     RuleList(
         output_path=Path("appletv.list"),
         providers=(APPLE_TV,),
+    ),
+    RuleList(
+        output_path=Path("abema.list"),
+        providers=(ABEMA,),
     ),
     RuleList(
         output_path=Path("Japan.list"),

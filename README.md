@@ -7,6 +7,7 @@ Auto-maintained Surge rule lists.
 - `AI.list`: AI-related domains, currently including Claude, Claude Code, OpenAI, Sora, Apple Intelligence, Copilot, Google AI services, Grok, Groq, Cursor, Perplexity, Windsurf, Zed, and more
 - `apple.list`: Apple service domains
 - `appletv.list` matches Apple TV video delivery and HLS playback playlists.
+- `abema.list` contains the ABEMA subset of `Japan.list` for profiles with a separate route.
 - `Japan.list` groups selected Japanese video, anime, sports, radio and music services.
 - `jd.list`: JD.com mainland China domains
 - `netflix.list`: Netflix domains
@@ -48,11 +49,12 @@ For most AI services, the repo intentionally keeps conservative first-party base
 
 ## Japan List
 
-Use a single policy for ABEMA, TVer, Niconico, radiko, U-NEXT, Hulu Japan, FOD, WOWOW On Demand, TELASA, Lemino, d Anime Store, Bandai Channel, Rakuten TV Japan, NHK On Demand, J SPORTS On Demand, mora and RecoChoku.
+The combined list covers ABEMA, TVer, Niconico, radiko, U-NEXT, Hulu Japan, FOD, WOWOW On Demand, TELASA, Lemino, d Anime Store, Bandai Channel, Rakuten TV Japan, NHK On Demand, J SPORTS On Demand, mora and RecoChoku.
 
-Place the rule after dedicated service rules and before general proxy rules. Replace `Japan List` with the name of your Japanese policy group if needed.
+Place these rules after dedicated service rules and before general proxy rules. The optional first rule routes ABEMA through the existing HKT group. Omit it to use the Japan policy for all services. Both lists share the same ABEMA definition.
 
 ```ini
+RULE-SET,https://raw.githubusercontent.com/yanqi0402/SurgeRulesFromCodex/main/abema.list,BOIL_HKT-ProxyGroup,no-resolve,extended-matching
 RULE-SET,https://raw.githubusercontent.com/yanqi0402/SurgeRulesFromCodex/main/Japan.list,Japan List,no-resolve,extended-matching
 ```
 
